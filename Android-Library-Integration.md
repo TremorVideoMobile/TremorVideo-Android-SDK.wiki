@@ -8,3 +8,4 @@ The main steps to integrate the Android SDK are:
 
 ### Step 1: Importing the TremorVideo Library
 1. Open the projects modules settings menu by right clicking on your app in the projects tab and selecting “Open Module Settings”
+![](https://github.com/TremorVideoMobile/TremorVideo-Android-SDK/wiki/Android_Project_Module.png)
