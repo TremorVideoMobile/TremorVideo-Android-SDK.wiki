@@ -69,7 +69,7 @@ This is for devices running Android 5.1 or lower, or if the targetSdkVersion of 
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-	<uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"/>
+<uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"/>
 
 <!-- Optional Permissions -->
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
