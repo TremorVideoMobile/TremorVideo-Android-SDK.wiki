@@ -138,3 +138,24 @@ http://developer.android.com/training/permissions/requesting.html
 The following diagram shows the typical interaction and flow between an app and the TremorVideo SDK.
 
 ![](https://github.com/TremorVideoMobile/TremorVideo-Android-SDK/wiki/assets/Android_Code_Flow.png)
+
+5.1: Initializing the SDK
+Before any calls can be made to the TremorVideo SDK can be made it must first be initialized which can be done by the following code. You will need to pass it the main app activity and the ID provided to you by TremorVideo. This only needs to be called once and should be done as early as possible in your app. See the callback section for information on how to tell when the SDK has been successfully initialized.
+```Java
+TremorVideo.initialize( Example.this, “test”);
+```
+
+5.2: Loading an Ad
+Once the SDK has been initialized you can call the following code to make an ad request and fetch a video ad. See the callback section for information on how to tell when an ad has been loaded.
+```Java
+try { 
+    TremorVideo.loadAd();
+} 
+catch (Exception e) 
+{
+    Log.v("Example" + "load ad exception: " + e.getMessage());
+}
+```
+
+5.3: Showing an Ad
+Once an ad has been loaded it can be shown when you are ready with the following code, passing the main app Activity. See the callback section for information on how to tell when an Ad has finished displaying. (The requestCode parameter is used only if you do not want to implement a callback listener)
