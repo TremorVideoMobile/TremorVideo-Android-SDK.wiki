@@ -41,3 +41,92 @@ compile 'com.google.android.gms:play-services:8.1.0'
 For more information please check:
 http://developer.android.com/google/play-services/setup.html for more
 
+### Step 3: Add a TremorVideo Activity in app AndroidManifest.xml
+To launch the Intent used to display a TremorVideo ad, you must first include an Activity for TremorVideo in your manifest. This is placed inside the ‘application’ node:
+```
+<activity 
+	android:name="com.tremorvideo.sdk.android.videoad.Playvideo"
+	android:configChanges="keyboardHidden|orientation|screenSize"
+	android:hardwareAccelerated="false"
+	android:exported="false">
+	<intent-filter>
+  	  <action android:name="com.tremorvideo.sdk.android.videoad.Playvideo" />
+            <category android:name="android.intent.category.EMBED" />
+	</intent-filter>
+</activity>
+```
+
+### Step 4: System permission Integration
+The TremorVideo SDK requires certain permissions to function correctly. In Android 6.0, the way permissions works have changed and there are now two steps that need to be carried out to get the required permissions.
+
+1: Add permission in AndroidManifest.xml for Android API 22 and below
+The following permissions need to be registered in the AndroidManifest.xml to request the listed permissions on app install.
+This is for devices running Android 5.1 or lower, or if the targetSdkVersion of your app is 22 or lower.
+```
+<!-- Required Permissions -->
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+	<uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"/>
+
+<!-- Optional Permissions -->
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+<uses-permission android:name="android.permission.VIBRATE"/>
+```
+
+2: Add code to request permissions at runtime for Android API 23
+From Android 6.0, permissions are now requested at runtime. This applies if both the following are true:
+- the device is running Android 6.0 (API level 23) or higher
+- the apps targetSdkVersion is 23 or higher.
+
+TremorVideo requires these permissions before an Ad is loaded:
+* WRITE_EXTERNAL_STORAGE - required
+* READ_PHONE_STATE - required
+* ACCESS_COARSE_LOCATION - optional
+* ACCESS_FINE_LOCATION - optional
+
+Because TremorVideo loads ads in the backgrounds the TremorVideo SDK will not request these permissions by itself. Instead the main app should request the permissions at a convenient time, prior to calling the TremorVideo.loadAd api.
+If the permissions are not requested or the user denies the request then some ads will not load or some ad features will not be available.
+
+The following is some example code to request permissions from the user:
+```Java
+public class Example extends Activity implements TremorAdStateListener {
+…
+private static final int PERMISSION_REQUEST_CODE = 0x1111;
+private static Activity _Activity = null;
+private static Context _Context = null;
+…
+
+public void onCreate(Bundle savedInstanceState) {
+super.onCreate(savedInstanceState);
+_Activity = this;
+_Context = this.getApplicationContext();
+…
+//request runtime permission for API 23
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+requestPermissions();
+}
+…
+}
+
+	
+// example code to request permissions required by TremorVideo
+// This code will present a dialogue to the user requesting the required permissions
+@TargetApi(Build.VERSION_CODES.M)
+public void requestPermissions(){
+String[] _Permissions = {
+Manifest.permission.ACCESS_COARSE_LOCATION,
+Manifest.permission.ACCESS_FINE_LOCATION,
+Manifest.permission.WRITE_EXTERNAL_STORAGE,
+Manifest.permission.READ_PHONE_STATE
+};
+for(String permission : _Permissions){
+if(_Context.checkCallingOrSelfPermission(permission) != PackageManager.PERMISSION_GRANTED){
+_Activity.requestPermissions(new String[]{permission}, PERMISSION_REQUEST_CODE);
+}
+}
+}
+}
+```
