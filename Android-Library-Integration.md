@@ -140,12 +140,14 @@ The following diagram shows the typical interaction and flow between an app and 
 ![](https://github.com/TremorVideoMobile/TremorVideo-Android-SDK/wiki/assets/Android_Code_Flow.png)
 
 5.1: Initializing the SDK
+
 Before any calls can be made to the TremorVideo SDK can be made it must first be initialized which can be done by the following code. You will need to pass it the main app activity and the ID provided to you by TremorVideo. This only needs to be called once and should be done as early as possible in your app. See the callback section for information on how to tell when the SDK has been successfully initialized.
 ```Java
 TremorVideo.initialize( Example.this, “test”);
 ```
 
 5.2: Loading an Ad
+
 Once the SDK has been initialized you can call the following code to make an ad request and fetch a video ad. See the callback section for information on how to tell when an ad has been loaded.
 ```Java
 try { 
@@ -158,4 +160,69 @@ catch (Exception e)
 ```
 
 5.3: Showing an Ad
+
 Once an ad has been loaded it can be shown when you are ready with the following code, passing the main app Activity. See the callback section for information on how to tell when an Ad has finished displaying. (The requestCode parameter is used only if you do not want to implement a callback listener)
+```Java
+try { 
+    if( !TremorVideo.showAd( Example.this, 1) )
+        Log.v( "No Ad Ready." );
+} 
+catch (Exception e) 
+{
+    Log.v("Example" + e.getMessage());
+}
+```
+
+5.4: Callbacks
+The TremorSDK provides callbacks to notify the main app of certain events such as sdk initialization, when an ad is ready and when an ad is complete. To use this you must implement the TremorAdStateListener interface class.
+The following code shows an example of how to show an Ad when it has been loaded and to check if it completed successfully or not.
+```Java
+public class Example extends Activity implements TremorAdStateListener 
+{
+
+    public void onCreate( Bundle savedInstanceState )
+    {
+	super.onCreate( savedInstanceState );	
+	….	
+	// Set the listener to listen for Tremor Ad State changes
+	TremorVideo.setAdStateListener(this);
+        ….
+    }
+
+
+    @Override
+    public void adReady(boolean success) 
+    {
+	Log.d("Tremor Callback", "Tremor Ad Ready");
+	if( success == true )
+        {
+	    try
+            {
+                // Call this code to show an ad
+		TremorVideo.showAd(Example.this, TREMORVIDEO_REQUEST_CODE);
+	    }
+	    catch(Exception e)
+	    {
+		Log.v("Tremor Example", "Error showing ad.");
+	    }
+	}
+    }
+
+    @Override
+    public void adComplete(boolean success, int responseCode)
+    {
+	if( success 
+        {
+	    Log.d("Tremor Callback", "Tremor Ad shown successfully");
+	}
+	else {
+	    if( responseCode == 0 )
+            {
+		Log.d("Tremor Callback", "Tremor Ad failed to show: No Ads available");
+	    } else {
+		Log.d("Tremor Callback", "Tremor Ad failed to show: Error occurred");
+	    }
+	}
+    }
+}
+```
