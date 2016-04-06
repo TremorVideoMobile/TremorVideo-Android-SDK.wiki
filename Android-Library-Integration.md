@@ -35,7 +35,7 @@ The TremorVideo library and its apis should now be available to your app.
 For the TremorVideo library to function correctly Google-Play-Services must be included with your app. The TremorVideo sdk requires google play services 8.1 (rev27) or greater. You can include google play services into your app by adding the following to your build.gradle:
 ```
 dependencies {
-compile 'com.google.android.gms:play-services:8.1.0'
+    compile 'com.google.android.gms:play-services:8.1.0'
 }
 ```
 For more information please check:
@@ -43,7 +43,7 @@ http://developer.android.com/google/play-services/setup.html for more
 
 ### Step 3: Add a TremorVideo Activity in app AndroidManifest.xml
 To launch the Intent used to display a TremorVideo ad, you must first include an Activity for TremorVideo in your manifest. This is placed inside the ‘application’ node:
-```
+```XML
 <activity 
 	android:name="com.tremorvideo.sdk.android.videoad.Playvideo"
 	android:configChanges="keyboardHidden|orientation|screenSize"
@@ -62,7 +62,7 @@ The TremorVideo SDK requires certain permissions to function correctly. In Andro
 1: Add permission in AndroidManifest.xml for Android API 22 and below
 The following permissions need to be registered in the AndroidManifest.xml to request the listed permissions on app install.
 This is for devices running Android 5.1 or lower, or if the targetSdkVersion of your app is 22 or lower.
-```
+```XML
 <!-- Required Permissions -->
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -93,40 +93,48 @@ If the permissions are not requested or the user denies the request then some ad
 The following is some example code to request permissions from the user:
 ```Java
 public class Example extends Activity implements TremorAdStateListener {
-…
-private static final int PERMISSION_REQUEST_CODE = 0x1111;
-private static Activity _Activity = null;
-private static Context _Context = null;
-…
+    …
+    private static final int PERMISSION_REQUEST_CODE = 0x1111;
+    private static Activity _Activity = null;
+    private static Context _Context = null;
+    …
 
-public void onCreate(Bundle savedInstanceState) {
-super.onCreate(savedInstanceState);
-_Activity = this;
-_Context = this.getApplicationContext();
-…
-//request runtime permission for API 23
-if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-requestPermissions();
-}
-…
-}
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        _Activity = this;
+        _Context = this.getApplicationContext();
+        …
+        //request runtime permission for API 23
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            requestPermissions();
+        }
+        …
+    }
 
-	
-// example code to request permissions required by TremorVideo
-// This code will present a dialogue to the user requesting the required permissions
-@TargetApi(Build.VERSION_CODES.M)
-public void requestPermissions(){
-String[] _Permissions = {
-Manifest.permission.ACCESS_COARSE_LOCATION,
-Manifest.permission.ACCESS_FINE_LOCATION,
-Manifest.permission.WRITE_EXTERNAL_STORAGE,
-Manifest.permission.READ_PHONE_STATE
-};
-for(String permission : _Permissions){
-if(_Context.checkCallingOrSelfPermission(permission) != PackageManager.PERMISSION_GRANTED){
-_Activity.requestPermissions(new String[]{permission}, PERMISSION_REQUEST_CODE);
-}
-}
-}
+
+    // example code to request permissions required by TremorVideo
+    // This code will present a dialogue to the user requesting the required permissions
+    @TargetApi(Build.VERSION_CODES.M)
+    public void requestPermissions(){
+        String[] _Permissions = {
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.WRITE_EXTERNAL_STORAGE,
+        Manifest.permission.READ_PHONE_STATE
+    };
+    for(String permission : _Permissions){
+        if(_Context.checkCallingOrSelfPermission(permission) != PackageManager.PERMISSION_GRANTED){
+            _Activity.requestPermissions(new String[]{permission}, PERMISSION_REQUEST_CODE);
+        }
+    }
+  }
 }
 ```
+
+For more information on the new Android permissions model see:
+http://developer.android.com/training/permissions/requesting.html
+
+### Step 5: Code Integration
+The following diagram shows the typical interaction and flow between an app and the TremorVideo SDK.
+
+![](https://github.com/TremorVideoMobile/TremorVideo-Android-SDK/wiki/assets/Android_Code_Flow.png)
