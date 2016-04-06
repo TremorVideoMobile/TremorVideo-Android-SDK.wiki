@@ -1,5 +1,6 @@
 ### Integration
 The main steps to integrate the Android SDK are:
+
 1. Importing the TremorVideo library into your project.
 2. Importing Google Play Services
 3. Add a TremorVideo Activity
