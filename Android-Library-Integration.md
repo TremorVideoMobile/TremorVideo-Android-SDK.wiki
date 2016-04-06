@@ -226,3 +226,15 @@ public class Example extends Activity implements TremorAdStateListener
     }
 }
 ```
+
+5.4: Updating Custom Settings
+The following code sets up a ‘Settings’ object and passes it to the SDK.  You can use this to pass in targeting information or other custom settings you’d like to use.
+```Java
+Settings settings = new Settings( );
+settings.userAge = 27;
+settings.userEducation = Setting.Education.CollegeBachelor;
+settings.userZip = "10001";
+settings.userGender = Settings.Gender.Male;
+
+TremorVideo.updateSettings( settings );
+```
