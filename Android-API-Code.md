@@ -62,3 +62,27 @@ public static void updateSettings( Settings settings )
   <dt>settings</dt>
   <dd>The settings to apply.</dd>
 </dl>
+```Java
+public static String getSDKVersion( )
+```
+**Return Value**
+
+String value of the current Tremor SDK version
+
+```Java
+public static AdViewManager showAdManual( Activity activity, ViewGroup container )
+throws Exception
+```
+‘showAdManual’ attempts to show an ad inside of the container passed in.
+
+**Parameters**
+<dl>
+  <dt>activity</dt>
+  <dd>The activity you are showing the ad from.</dd>
+  <dt>container</dt>
+  <dd>If an ad is shown, it will be inserted into the container passed in. The ad will stretch to fill the bounds by specifying ‘FILL_PARENT’ for it’s width and height layout.<em>tags</em></dd>
+</dl>
+**Return Value**
+
+An instance of the AdViewManager class is returned. This class is used to pass event information into the ad so that it may pause and resume itself when system events occur.
+
