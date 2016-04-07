@@ -1,4 +1,4 @@
-**TremorVideo**
+### TremorVideo
 
 TremorVideo exists as a static class containing the methods you use to interact with the SDK.
 
@@ -86,3 +86,28 @@ throws Exception
 
 An instance of the AdViewManager class is returned. This class is used to pass event information into the ad so that it may pause and resume itself when system events occur.
 
+### AdViewManager
+AdViewManager is only used when manually showing ads. It has various methods you must call to alert the ad of certain system level events.
+```Java
+public void onStop( )
+```
+This method should be called when the calling Activity’s onStop is called.
+```Java
+public void onResume( )
+```
+This method should be called when the calling Activity’s onResume is called.
+```Java
+public void onScreenOff( )
+```
+This method should be called when the device’s screen is turned off.
+```Java
+public void onScreenOn( )
+```
+This method should be called when the device’s screen is turned off and then back on.
+```Java
+public void onActivityResult( int requestCode, int resultCode, Intent data )
+```
+This method should be called when the current Activity’s onActivityResult is called.
+
+### Callbacks to handle changes in Ad state
+The Tremor SDK provides the following interface for you to track the state of an Ad after a request has been made to show one. The listener will need to implement the following methods of the interface:
