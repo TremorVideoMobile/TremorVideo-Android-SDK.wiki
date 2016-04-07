@@ -36,4 +36,29 @@ When showAd is called there will always be a corresponding callback to adComplet
 **Return Value**
 
 true if the Tremor SDK displayed to screen. Otherwise false.  An unsuccessful attempt to display the ad may be the result of a no ad match, a download in progress, or an error.
+```Java
+public static void stop( )
+```
+‘stop’ is used to suspend the ad request and download process. This method works asynchronously to suspend the background thread. The results of calling stop may not take effect immediately. Use this method to stop the TremorVideo SDK from using any CPU and network resources. We recommend that this method be called when your application loses focus or when the application session has ended.
+```Java
+public static void destroy( )
+```
+‘destroy’ should be called when your Activity is destroyed, preferably in your Activity’s ‘onDestroy’ handler. This is used to shutdown any background processes and to perform some cleanup of the SDK. Failure to call this method may result in the SDK continuing to run in the background on the device.
+```Java
+public static boolean isAdReady()
+```
+‘isAdReady’ is used to check if a video ad is ready to be shown. (If you show a video ad in a frame, use ‘isManualAdReady’.
 
+**Return Value**
+
+true if a video ad is ready to be shown. Otherwise false.
+```Java
+public static void updateSettings( Settings settings )
+```
+‘updateSettings’ allows you to update targeting information and other custom settings you’d like to use.
+
+**Parameters**
+<dl>
+  <dt>settings</dt>
+  <dd>The settings to apply.</dd>
+</dl>
