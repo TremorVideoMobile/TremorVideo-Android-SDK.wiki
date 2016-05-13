@@ -118,17 +118,17 @@ public class Example extends Activity implements TremorAdStateListener {
     @TargetApi(Build.VERSION_CODES.M)
     public void requestPermissions(){
         String[] _Permissions = {
-        Manifest.permission.ACCESS_COARSE_LOCATION,
-        Manifest.permission.ACCESS_FINE_LOCATION,
-        Manifest.permission.WRITE_EXTERNAL_STORAGE,
-        Manifest.permission.READ_PHONE_STATE
-    };
-    for(String permission : _Permissions){
-        if(_Context.checkCallingOrSelfPermission(permission) != PackageManager.PERMISSION_GRANTED){
-            _Activity.requestPermissions(new String[]{permission}, PERMISSION_REQUEST_CODE);
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+            Manifest.permission.READ_PHONE_STATE
+        };
+        for(String permission : _Permissions){
+            if(_Context.checkCallingOrSelfPermission(permission) != PackageManager.PERMISSION_GRANTED){
+                _Activity.requestPermissions(new String[]{permission}, PERMISSION_REQUEST_CODE);
+            }
         }
     }
-  }
 }
 ```
 
