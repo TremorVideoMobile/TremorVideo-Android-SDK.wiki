@@ -5,7 +5,7 @@ The TremorVideo SDK is now provided as an aar file intended to be used with Andr
 If you are developing with ADT and require a jar, you can only use the 3.11.x release.
 
 ## Upgrading from Previous SDK (v3.9.1 and below)
-Replace the old TremorVideo.jar file with the new one. Most of previous API functions are preserved. However, SDK 3.10 includes API updates since Android SDK 3.9.1, the following code changes are required to update your integration.
+Replace the old TremorVideo.jar file with the new one following the instruction above. Most of previous API functions are preserved. However, SDK 3.10 includes API updates since Android SDK 3.9.1, the following code changes are required to update your integration.
 - Remove the calling of ```TremorVideo.start( )```
 - For every time you want to show an ad:
   - Fetch a video ad by calling ```TremorVideo.loadAd()```
