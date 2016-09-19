@@ -2,7 +2,7 @@
 - Android SDK 3.13.0 is Android N compatible. All the features are fully tested in Android N.
 - Bug fixes.
 
-## Version 3.12.1 (May 16th, 2016) (Current Version)
+## Version 3.12.1 (May 16th, 2016)
 - Fix a bug that adReady callback sometime is called twice.
 
 ## Version 3.12.0 (April 20th, 2016)
