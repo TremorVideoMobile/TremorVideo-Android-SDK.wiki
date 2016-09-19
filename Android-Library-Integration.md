@@ -47,7 +47,7 @@ To launch the Intent used to display a TremorVideo ad, you must first include an
 ```XML
 <activity 
 	android:name="com.tremorvideo.sdk.android.videoad.Playvideo"
-	android:configChanges="keyboardHidden|orientation|screenSize"
+	android:configChanges="keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
 	android:hardwareAccelerated="false"
 	android:exported="false">
 	<intent-filter>
