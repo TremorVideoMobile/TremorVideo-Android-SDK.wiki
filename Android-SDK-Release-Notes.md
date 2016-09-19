@@ -1,4 +1,4 @@
-## Version 3.13.0 (September, 2016)
+## Version 3.13.0 (September 19, 2016)
 - Android SDK 3.13.0 is Android N compatible. All the features are fully tested in Android N.
 - Bug fixes.
 
