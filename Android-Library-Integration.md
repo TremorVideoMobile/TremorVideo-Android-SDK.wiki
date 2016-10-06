@@ -84,7 +84,7 @@ From Android 6.0, permissions are now requested at runtime. This applies if both
 
 TremorVideo requires these permissions before an Ad is loaded:
 * WRITE_EXTERNAL_STORAGE - required
-* READ_PHONE_STATE - required
+* READ_PHONE_STATE - optional
 * ACCESS_COARSE_LOCATION - optional
 * ACCESS_FINE_LOCATION - optional
 
