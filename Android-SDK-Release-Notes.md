@@ -1,3 +1,7 @@
+## Version 3.14.0 (Coming Soon)
+- Android SDK 3.14.0 now supports viewability measurements in coordination with Double Verify and Integral Ad Services
+
+
 ## Version 3.13.0 (September 19, 2016)
 - Android SDK 3.13.0 is Android N compatible. All the features are fully tested in Android N.
 - Bug fixes.
