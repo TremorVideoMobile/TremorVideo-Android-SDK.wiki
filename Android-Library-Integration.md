@@ -24,10 +24,12 @@ The main steps to integrate the Android SDK are:
 
 ![](https://github.com/TremorVideoMobile/TremorVideo-Android-SDK/wiki/assets/Android_extract_AAR.png)
 
-5: In the build.gradle file for the main app, add TremorVideo to the dependencies list:
+5: In the build.gradle file for the main app, add TremorVideo and additional libraries to the dependencies list:
 ```
 dependencies {
 	compile project(':TremorVideo')
+        compile 'com.android.volley:volley:1.0.0'
+        compile 'com.google.code.gson:gson:2.8.0'
 }
 ```
 The TremorVideo library and its apis should now be available to your app.
