@@ -1,4 +1,6 @@
 ## Version 3.14.0 (April 12, 2017)
+- Additional IAS library for latest Android OS
+## Version 3.14.0 (April 12, 2017)
 - Android SDK 3.14.0 now supports viewability measurements in coordination with Double Verify and Integral Ad Services
 - Android SDK 3.14.0 now requires two additional libraries, volley and gson. Please check the integration guide on how to include them in your gradle dependencies.
 
