@@ -1,4 +1,4 @@
-## Version 3.14.0 (April 12, 2017)
+## Version 3.14.1 (July 12, 2017)
 - Additional IAS library for latest Android OS
 ## Version 3.14.0 (April 12, 2017)
 - Android SDK 3.14.0 now supports viewability measurements in coordination with Double Verify and Integral Ad Services
