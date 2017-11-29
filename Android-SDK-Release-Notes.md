@@ -1,6 +1,6 @@
 ## Version 3.15.0 (November 1, 2017)
 - Vpaid 2.0 is now supported
-- Newer implementation of the SSL library. NOTE: Google Play has been rejecting older versions of the library.
+- Newer implementation of the SSL library. 
 
 ## Version 3.14.1 (July 12, 2017)
 - Additional IAS library for latest Android OS
